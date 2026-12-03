@@ -46,7 +46,8 @@ class Qcat < Formula
   test do
     version_output = shell_output("#{bin}/qcat version")
     assert_match "v#{version}", version_output
-    assert_match "commit    #{(doc/"BUILD_COMMIT").read.strip}", version_output
+    build_commit = (doc/"BUILD_COMMIT").read.strip
+    assert_match "commit    #{build_commit}", version_output
     assert_match "identity", shell_output("#{bin}/qcat --help")
     if OS.mac?
       assert_predicate libexec/"qcat-se", :executable?
