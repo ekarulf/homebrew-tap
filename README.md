@@ -58,7 +58,7 @@ credential_process = /opt/homebrew/opt/keystone/bin/keystone credential-process 
 Use `brew --prefix keystone` for a custom prefix. Keep configuration, identities,
 and token caches outside the Cellar.
 
-The v0.1.3 Google consumer adapter does not accept normal Homebrew symlink and
+The v0.1.4 Google consumer adapter does not accept normal Homebrew symlink and
 group-writable layouts. Keep its existing trusted executable path until using a
 reviewed Homebrew-aware adapter. Do not bypass permission checks or change
 Homebrew directory permissions to work around this.
