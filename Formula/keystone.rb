@@ -1,8 +1,8 @@
 class Keystone < Formula
   desc "Hardware-backed temporary AWS credentials and Secure Enclave SSH agent"
   homepage "https://github.com/ekarulf/keystone"
-  url "https://github.com/ekarulf/keystone/releases/download/v0.1.3/keystone-0.1.3-aarch64-apple-darwin.tar.gz"
-  sha256 "bfe6eca7394f353aa922a6f589c0827977a4c13632bf3c3dca4d5097ac842d5f"
+  url "https://github.com/ekarulf/keystone/releases/download/v0.1.4/keystone-0.1.4-aarch64-apple-darwin.tar.gz"
+  sha256 "7be5dd14abdd2cbc31c53ed5978eaaba6dc83619845a16f5689063db6047ddee"
   license "MIT"
 
   depends_on arch: :arm64
