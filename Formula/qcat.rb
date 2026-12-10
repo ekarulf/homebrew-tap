@@ -2,14 +2,14 @@ class Qcat < Formula
   desc "Hardware-backed post-quantum encrypted transport"
   homepage "https://github.com/ekarulf/quantumcat"
   if OS.mac?
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.7/qcat-darwin-arm64.tar.gz"
-    sha256 "6f01b6f7144fb5185c298ac1095f47e30c8e0ec342439dfba19ddc63bab1c08e"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.8/qcat-darwin-arm64.tar.gz"
+    sha256 "eb18a806f6a6476b99c622e49d691c436ad701382b341976ee08d86602294975"
   elsif Hardware::CPU.arm?
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.7/qcat-linux-arm64.tar.gz"
-    sha256 "66e8b428491189452e2efb3e7a56bfedc63793b1ce3736610699f869d9524fc6"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.8/qcat-linux-arm64.tar.gz"
+    sha256 "033eb6ee8b5a0942f796b6029c6a6882a3d5be55de20dc9ae1e6497e9829824d"
   else
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.7/qcat-linux-amd64.tar.gz"
-    sha256 "352cb3c6b84850db17465252114d5d48b93e1f3127cf89c473a96afa59767f4a"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.8/qcat-linux-amd64.tar.gz"
+    sha256 "3b2e2c39feb9e11ed29cf4932751e89df9dd295e5b05117f67a9d0c117472e19"
   end
   license "Apache-2.0"
 
