@@ -2,14 +2,14 @@ class Qcat < Formula
   desc "Hardware-backed post-quantum encrypted transport"
   homepage "https://github.com/ekarulf/quantumcat"
   if OS.mac?
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.8/qcat-darwin-arm64.tar.gz"
-    sha256 "eb18a806f6a6476b99c622e49d691c436ad701382b341976ee08d86602294975"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.9/qcat-darwin-arm64.tar.gz"
+    sha256 "004326e876bc916699af8dd696836b6b925ee4d365c8030329ee1526e64f43a4"
   elsif Hardware::CPU.arm?
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.8/qcat-linux-arm64.tar.gz"
-    sha256 "033eb6ee8b5a0942f796b6029c6a6882a3d5be55de20dc9ae1e6497e9829824d"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.9/qcat-linux-arm64.tar.gz"
+    sha256 "6696a126339bd6be113c3995fc2d5e507a4fa750705810f7cf66c56e1e7ef4c6"
   else
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.8/qcat-linux-amd64.tar.gz"
-    sha256 "3b2e2c39feb9e11ed29cf4932751e89df9dd295e5b05117f67a9d0c117472e19"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.9/qcat-linux-amd64.tar.gz"
+    sha256 "16eea30f13b0fb07e21e0f9037689f67da0232774233c0e857900d42cc1014c8"
   end
   license "Apache-2.0"
 
@@ -37,7 +37,9 @@ class Qcat < Formula
       Only qcat is linked onto PATH. No identities or services are created.
       Secure Enclave use requires Apple Silicon and macOS 26 or newer.
 
-      Restart running qcat services after upgrading, before brew cleanup.
+      macOS Secure Enclave sessions started with qcat v0.0.9 or later keep
+      their packaged helper across upgrades. Sessions started with v0.0.8 or
+      earlier need their original keg until they exit or restart.
       See the tap README for helper trust and privileged-installation requirements.
     EOS
   end

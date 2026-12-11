@@ -8,7 +8,9 @@ brew install ekarulf/tap/qcat
 brew install ekarulf/tap/keystone
 ```
 
-Update to the latest releases packaged by this tap:
+If you have a running macOS Secure Enclave session started with qcat v0.0.8
+or earlier, follow the [qcat helper upgrade instructions](#qcat-helper) first.
+To update the packages:
 
 ```sh
 brew update
@@ -31,8 +33,21 @@ configuration, or start services. Hardware signing requires separate setup.
 
 On macOS, only `qcat` is linked onto `PATH`. Its Secure Enclave helper stays in
 `$(brew --prefix qcat)/libexec/qcat-se` and is found automatically in the same keg.
-Restart running qcat services after upgrades, before removing old kegs with
-`brew cleanup`.
+
+Secure Enclave sessions started with qcat v0.0.9 or later keep their copy of
+the packaged helper across upgrades and cleanup. Restart a session when you
+want it to use the new version.
+
+Sessions started with v0.0.8 or earlier still need their original keg to
+renew. To keep them running during the upgrade, use:
+
+```sh
+HOMEBREW_NO_INSTALL_CLEANUP=1 brew upgrade ekarulf/tap/qcat
+```
+
+Keep the old keg until those clients and services have exited or restarted
+with the new version. Homebrew can also run cleanup during other installs and
+upgrades.
 
 Helpers must be owned by root or the current user and must not be group- or
 world-writable. Symlinks and directories are checked too. Unprivileged qcat trusts
