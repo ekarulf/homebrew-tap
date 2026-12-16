@@ -31,7 +31,9 @@ configuration, or start services. Hardware signing requires separate setup.
 
 ## qcat helper
 
-On macOS, only `qcat` is linked onto `PATH`. Its Secure Enclave helper stays in
+The formula links `qcat` and `mosh-qcat` onto `PATH`. For Mosh, install
+Mosh separately and use `mosh-qcat mini` in place of `qcat mosh mini`.
+On macOS, the Secure Enclave helper stays in
 `$(brew --prefix qcat)/libexec/qcat-se` and is found automatically in the same keg.
 
 Secure Enclave sessions started with qcat v0.0.9 or later keep their copy of
