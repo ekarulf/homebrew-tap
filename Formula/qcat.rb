@@ -2,14 +2,14 @@ class Qcat < Formula
   desc "Hardware-backed post-quantum encrypted transport"
   homepage "https://github.com/ekarulf/quantumcat"
   if OS.mac?
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.13/qcat-darwin-arm64.tar.gz"
-    sha256 "ed59a0f1fcfab40899012fd1fb438ee5c2526e72181443f40a9711f865a09c2b"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.14/qcat-darwin-arm64.tar.gz"
+    sha256 "a1e91cf3386c82fb95cc71c91872441d29e7d4035c736dab438614daefae67f1"
   elsif Hardware::CPU.arm?
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.13/qcat-linux-arm64.tar.gz"
-    sha256 "543499aefd0bebb2277783b5869c2cece820b14ae05c2b88b6059b3b1b39eb2f"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.14/qcat-linux-arm64.tar.gz"
+    sha256 "5eb6bb49f435276bf02e777c99abdd6267aa4ef49cfc719cac93b5431731c32f"
   else
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.13/qcat-linux-amd64.tar.gz"
-    sha256 "0bc849ea126fcf208c6ff237744a4a1348550ebca35df2627b2627f253037742"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.14/qcat-linux-amd64.tar.gz"
+    sha256 "09c0ae86dd369343c9ab43cf02ad3334f514cb6ef1addf7cd3de88db5993314a"
   end
   license "Apache-2.0"
 
@@ -53,6 +53,7 @@ class Qcat < Formula
     assert_match "identity", shell_output("#{bin}/qcat --help")
     assert_match "mosh-qcat [OPTIONS]", shell_output("#{bin}/mosh-qcat --help")
     if OS.mac?
+      assert_match "--app", shell_output("#{bin}/qcat help connect")
       assert_predicate libexec/"qcat-se", :executable?
       refute_path_exists bin/"qcat-se"
     end

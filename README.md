@@ -36,6 +36,11 @@ Mosh separately and use `mosh-qcat mini` in place of `qcat mosh mini`.
 On macOS, the Secure Enclave helper stays in
 `$(brew --prefix qcat)/libexec/qcat-se` and is found automatically in the same keg.
 
+The [QuantumCat Mac app](https://github.com/ekarulf/quantumcat/tree/main/macos#share-the-mac-identity-with-the-cli)
+is installed separately. In the app, turn on **This Mac → Command-Line Access**
+to use its identity and paired servers by default. Check the result with
+`qcat identity show`. Use `qcat --app=false` to run a standalone command.
+
 Secure Enclave sessions started with qcat v0.0.9 or later keep their copy of
 the packaged helper across upgrades and cleanup. Restart a session when you
 want it to use the new version.
