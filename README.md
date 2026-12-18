@@ -31,8 +31,10 @@ configuration, or start services. Hardware signing requires separate setup.
 
 ## qcat helper
 
-The formula links `qcat` and `mosh-qcat` onto `PATH`. For Mosh, install
-Mosh separately and use `mosh-qcat mini` in place of `qcat mosh mini`.
+The formula links `qcat`, `mosh-qcat` and `qrelay` onto `PATH`. For Mosh,
+install Mosh separately and use `mosh-qcat mini` in place of `qcat mosh mini`.
+To host a relay, see the [qrelay operator guide](https://github.com/ekarulf/quantumcat/tree/main/cmd/qrelay).
+
 On macOS, the Secure Enclave helper stays in
 `$(brew --prefix qcat)/libexec/qcat-se` and is found automatically in the same keg.
 

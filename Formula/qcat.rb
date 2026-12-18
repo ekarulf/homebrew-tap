@@ -2,14 +2,14 @@ class Qcat < Formula
   desc "Hardware-backed post-quantum encrypted transport"
   homepage "https://github.com/ekarulf/quantumcat"
   if OS.mac?
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.14/qcat-darwin-arm64.tar.gz"
-    sha256 "a1e91cf3386c82fb95cc71c91872441d29e7d4035c736dab438614daefae67f1"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.15/qcat-darwin-arm64.tar.gz"
+    sha256 "b3a931436fc0a82e7665c3295083084cd6ccf7f17f4b7285e2d3bbb62a178581"
   elsif Hardware::CPU.arm?
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.14/qcat-linux-arm64.tar.gz"
-    sha256 "5eb6bb49f435276bf02e777c99abdd6267aa4ef49cfc719cac93b5431731c32f"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.15/qcat-linux-arm64.tar.gz"
+    sha256 "07409cbe931e804ca278e8f0220cb00c645a3ac9208ddb4b667bc6ed5b416e07"
   else
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.14/qcat-linux-amd64.tar.gz"
-    sha256 "09c0ae86dd369343c9ab43cf02ad3334f514cb6ef1addf7cd3de88db5993314a"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.15/qcat-linux-amd64.tar.gz"
+    sha256 "54bd63c9a5f4618bb21dccc970f490cc35eda7736566ddd61c68fde004fbeee6"
   end
   license "Apache-2.0"
 
@@ -19,11 +19,12 @@ class Qcat < Formula
   end
 
   def install
-    bin.install "qcat", "mosh-qcat"
+    bin.install "qcat", "mosh-qcat", "qrelay"
     if OS.mac?
       libexec.install "qcat-se"
       system "codesign", "--verify", "--strict", bin/"qcat"
       system "codesign", "--verify", "--strict", bin/"mosh-qcat"
+      system "codesign", "--verify", "--strict", bin/"qrelay"
       system "codesign", "--verify", "--strict", libexec/"qcat-se"
     end
 
@@ -35,7 +36,8 @@ class Qcat < Formula
     <<~EOS
       On macOS, the Secure Enclave helper is private to this installation:
         #{opt_libexec}/qcat-se
-      The tap installs qcat and mosh-qcat on PATH. No identities or services are created.
+      The tap installs qcat, mosh-qcat and qrelay on PATH.
+      No identities or services are created.
       Secure Enclave use requires Apple Silicon and macOS 26 or newer.
 
       macOS Secure Enclave sessions started with qcat v0.0.9 or later keep
@@ -52,6 +54,7 @@ class Qcat < Formula
     assert_match "commit    #{build_commit}", version_output
     assert_match "identity", shell_output("#{bin}/qcat --help")
     assert_match "mosh-qcat [OPTIONS]", shell_output("#{bin}/mosh-qcat --help")
+    assert_match "-check", shell_output("#{bin}/qrelay --help 2>&1")
     if OS.mac?
       assert_match "--app", shell_output("#{bin}/qcat help connect")
       assert_predicate libexec/"qcat-se", :executable?
