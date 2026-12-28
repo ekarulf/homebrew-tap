@@ -2,14 +2,14 @@ class Qcat < Formula
   desc "Hardware-backed post-quantum encrypted transport"
   homepage "https://github.com/ekarulf/quantumcat"
   if OS.mac?
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.17/qcat-darwin-arm64.tar.gz"
-    sha256 "d0857e6f6dbf9533426ee4e472315d4dd3c7fae105efca38ba8bb78155a5f853"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.18/qcat-darwin-arm64.tar.gz"
+    sha256 "ab41db6b6e7eeaf1a5edb8da2c71834c2820e3b82bc10aa0861ca081176f5fbc"
   elsif Hardware::CPU.arm?
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.17/qcat-linux-arm64.tar.gz"
-    sha256 "f7f143e3d79ed4cc1610bc1fa388c9de955b126987280b782cb8feb852067dfb"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.18/qcat-linux-arm64.tar.gz"
+    sha256 "b4115686d0acbceea3045516f43d1a2d1e201dc373c0231690bafeb8ffe1108e"
   else
-    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.17/qcat-linux-amd64.tar.gz"
-    sha256 "99736ddaddadc913156699c99ef005601ba57907fbdb0bf59e958cbea6376a85"
+    url "https://github.com/ekarulf/quantumcat/releases/download/v0.0.18/qcat-linux-amd64.tar.gz"
+    sha256 "b48f75dbf0d0815340a9e13018a11dda7aeb1b308d19fbfdee2e290acfd58d8c"
   end
   license "Apache-2.0"
 
@@ -28,7 +28,7 @@ class Qcat < Formula
       system "codesign", "--verify", "--strict", libexec/"qcat-se"
     end
 
-    doc.install "README.md", "BUILD_COMMIT", "BUILD_TOOLCHAIN"
+    doc.install "README.md", "BUILD_COMMIT", "BUILD_TOOLCHAIN", "ThirdPartyNotices.txt"
     (pkgshare/"deploy").install Dir["deploy/*"]
   end
 
@@ -50,6 +50,7 @@ class Qcat < Formula
   test do
     version_output = shell_output("#{bin}/qcat version")
     assert_match "v#{version}", version_output
+    assert_match "github.com/tailscale/tailcat", (doc/"ThirdPartyNotices.txt").read
     build_commit = (doc/"BUILD_COMMIT").read.strip
     assert_match "commit    #{build_commit}", version_output
     assert_match "identity", shell_output("#{bin}/qcat --help")

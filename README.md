@@ -39,9 +39,13 @@ On macOS, the Secure Enclave helper stays in
 `$(brew --prefix qcat)/libexec/qcat-se` and is found automatically in the same keg.
 
 The [QuantumCat Mac app](https://github.com/ekarulf/quantumcat/tree/main/macos#share-the-mac-identity-with-the-cli)
-is installed separately. In the app, turn on **This Mac → Command-Line Access**
-to use its identity and paired servers by default. Check the result with
-`qcat identity show`. Use `qcat --app=false` to run a standalone command.
+is installed separately. In **This Mac**, enable **Allow qcat CLI access**.
+Use `qcat --app identity show` to check the app identity. Enable **Use the
+app’s peers and keys by default** to use it for new commands. Use
+`qcat --app=false` for a standalone command.
+
+The formula installs third-party notices at
+`$(brew --prefix qcat)/share/doc/qcat/ThirdPartyNotices.txt`.
 
 Secure Enclave sessions started with qcat v0.0.9 or later keep their copy of
 the packaged helper across upgrades and cleanup. Restart a session when you
